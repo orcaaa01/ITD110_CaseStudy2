@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment | Verdant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        verdant: { light: '#f8faf9', primary: '#2d5a27', dark: '#1a3a1a', accent: '#d4a373' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dark Mode CSS */
+        html.dark {
+            color-scheme: dark;
+        }
+
+        html.dark body {
+            background-color: #020617 !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark aside {
+            background-color: #1e293b !important;
+        }
+
+        html.dark main {
+            background-color: #020617 !important;
+        }
+
+        html.dark header {
+            background-color: #1e293b !important;
+            border-color: #475569 !important;
+        }
+
+        html.dark .bg-white {
+            background-color: #1e293b !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .bg-gray-50,
+        html.dark .bg-gray-50\/50 {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .border-gray-100,
+        html.dark .border-b {
+            border-color: #334155 !important;
+        }
+
+        html.dark .text-gray-400,
+        html.dark .text-gray-500,
+        html.dark .text-gray-600,
+        html.dark .text-gray-700,
+        html.dark .text-gray-800,
+        html.dark .text-gray-900 {
+            color: #cbd5e1 !important;
+        }
+
+        html.dark input,
+        html.dark select {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+
+        html.dark input::placeholder {
+            color: #64748b !important;
+        }
+
+        /* Light green colors for dark mode */
+        html.dark .text-verdant-dark {
+            color: #86efac !important;
+        }
+
+        html.dark .text-green-500 {
+            color: #4ade80 !important;
+        }
+
+        html.dark .text-verdant-primary {
+            color: #86efac !important;
+        }
+
+        /* Register Equipment Modal dark mode */
+        html.dark #registerEquipmentModal > div {
+            background-color: #1e293b !important;
+        }
+
+        html.dark #registerEquipmentModal input,
+        html.dark #registerEquipmentModal select {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark #registerEquipmentModal .bg-gray-50,
+        html.dark #registerEquipmentModal .bg-gray-50\/50 {
+            background-color: #0f172a !important;
+        }
+    </style>
+
+    <script src="../js/dark-mode.js"></script>
+</head>
+<body class="bg-verdant-light flex h-screen overflow-hidden font-sans text-gray-800">
+
+    <aside class="w-64 bg-verdant-dark text-white flex flex-col hidden md:flex">
+        <div class="p-8 border-b border-white/10"><span class="text-6xl font-light tracking-wide" style="font-family: agriculture;">Verdant</span></div>
+        <nav class="flex-1 px-4 py-8 space-y-1">
+            <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-house-chimney text-xs opacity-70"></i> Dashboard</a>
+            <a href="inventory.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-seedling text-xs opacity-70"></i> Crop Inventory</a>
+            <a href="fields.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-map text-xs opacity-70"></i> Field Management</a>
+            <a href="harvest.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-wheat-awn text-xs opacity-70"></i> Harvest & Yield</a>
+            <a href="equipment.html" class="flex items-center gap-3 bg-white/10 px-4 py-3 rounded text-sm tracking-wide"><i class="fa-solid fa-tractor text-xs opacity-70"></i> Equipment</a>
+            <a href="settings.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-gear text-xs opacity-70"></i> Settings</a>
+        </nav>
+        <div class="p-6 border-t border-white/10">
+            <a href="login.html" class="flex items-center gap-3 text-gray-400 hover:text-white text-xs uppercase tracking-widest transition"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header class="bg-white px-8 py-4 flex items-center justify-between border-b border-gray-100">
+            <h2 class="text-sm font-medium text-gray-400 uppercase tracking-[0.2em]">Equipment & Resources</h2>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white p-6 rounded shadow-sm border border-gray-100">
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">Total Equipment</p>
+                    <p class="text-2xl font-light text-verdant-dark" id="totalEquipmentCount">0</p>
+                    <p class="text-[10px] text-green-500 mt-1" id="operationalEquipmentCount">0 operational</p>
+                </div>
+                <div class="bg-white p-6 rounded shadow-sm border border-gray-100">
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">Fleet Health</p>
+                    <p class="text-2xl font-light text-verdant-dark" id="fleetHealthPercent">0%</p>
+                    <p class="text-[10px] text-gray-400 mt-1">All functioning well</p>
+                </div>
+                <div class="bg-white p-6 rounded shadow-sm border border-gray-100">
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">Maintenance Due</p>
+                    <p class="text-2xl font-light text-yellow-600" id="maintenanceDueCount">0</p>
+                    <p class="text-[10px] text-yellow-500 mt-1">Requires attention</p>
+                </div>
+                <div class="bg-white p-6 rounded shadow-sm border border-gray-100">
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">Last Service</p>
+                    <p class="text-2xl font-light text-verdant-dark">32d ago</p>
+                    <p class="text-[10px] text-gray-400 mt-1">Average interval</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 bg-gray-50/50 border-b border-gray-100 flex justify-between items-center">
+                    <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700">Equipment Fleet</h3>
+                    <div class="flex gap-2">
+                        <button id="registerEquipmentBtn" class="bg-verdant-primary hover:bg-verdant-dark text-white text-[10px] uppercase tracking-widest font-bold px-5 py-2 rounded transition shadow-sm">
+                            + Register Equipment
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-6 border-b border-gray-100 bg-gray-50/30 flex flex-col xl:flex-row gap-4 xl:items-center xl:justify-between">
+                    <div class="relative w-full lg:max-w-md">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 text-xs"></i>
+                        <input type="text" id="equipmentSearchInput" placeholder="Search by equipment, model, or field zone..."
+                               class="w-full bg-white border border-gray-200 rounded px-9 py-2 text-xs focus:border-verdant-primary outline-none transition-all">
+                    </div>
+                    <div class="flex flex-wrap gap-2 items-center xl:justify-end">
+                        <span class="text-[10px] uppercase tracking-widest text-gray-500 font-bold">Sort by:</span>
+                        <button class="equipment-sort-btn text-[10px] uppercase tracking-widest text-gray-400 px-3 py-2 hover:text-verdant-primary transition" data-sort="id">ID <i class="fa-solid fa-arrow-down text-[8px] ml-1"></i></button>
+                        <button class="equipment-sort-btn text-[10px] uppercase tracking-widest text-gray-400 px-3 py-2 hover:text-verdant-primary transition" data-sort="type">Type <i class="fa-solid fa-arrow-down text-[8px] ml-1"></i></button>
+                        <button class="equipment-sort-btn text-[10px] uppercase tracking-widest text-gray-400 px-3 py-2 hover:text-verdant-primary transition" data-sort="status">Status <i class="fa-solid fa-arrow-down text-[8px] ml-1"></i></button>
+                        <button class="equipment-sort-btn text-[10px] uppercase tracking-widest text-gray-400 px-3 py-2 hover:text-verdant-primary transition" data-sort="fieldZone">Field Zone <i class="fa-solid fa-arrow-down text-[8px] ml-1"></i></button>
+                    </div>
+                </div>
+
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="text-[10px] uppercase tracking-widest text-gray-400 border-b border-gray-50 bg-gray-50/30">
+                            <th class="p-6 font-semibold">Equipment ID</th>
+                            <th class="p-6 font-semibold">Type</th>
+                            <th class="p-6 font-semibold">Model / Brand</th>
+                            <th class="p-6 font-semibold">Field Zone</th>
+                            <th class="p-6 font-semibold">Status</th>
+                            <th class="p-6 font-semibold">Next Service</th>
+                            <th class="p-6 font-semibold text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="equipmentTableBody" class="text-xs divide-y divide-gray-50">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+                <div class="bg-white rounded shadow-sm border border-gray-100 p-6">
+                    <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700 mb-6">Maintenance Schedule</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-red-50 rounded border border-red-200">
+                            <div class="flex-shrink-0">
+                                <i class="fa-solid fa-triangle-exclamation text-red-500 text-lg"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-xs font-bold">Harvester (EQP-002)</p>
+                                <p class="text-[10px] text-gray-600">Service overdue since May 20</p>
+                            </div>
+                            <button class="text-[10px] text-red-600 font-bold hover:underline">Schedule</button>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-yellow-50 rounded border border-yellow-200">
+                            <div class="flex-shrink-0">
+                                <i class="fa-solid fa-clock text-yellow-600 text-lg"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-xs font-bold">Sprayer (EQP-003)</p>
+                                <p class="text-[10px] text-gray-600">Service due in 26 days</p>
+                            </div>
+                            <button class="text-[10px] text-yellow-600 font-bold hover:underline">Schedule</button>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-blue-50 rounded border border-blue-200">
+                            <div class="flex-shrink-0">
+                                <i class="fa-solid fa-circle-check text-blue-500 text-lg"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-xs font-bold">Tractor (EQP-001)</p>
+                                <p class="text-[10px] text-gray-600">Last serviced: 32 days ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded shadow-sm border border-gray-100 p-6">
+                    <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700 mb-6">Resource Allocation</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <p class="text-xs font-bold">Fuel Usage</p>
+                                <p class="text-[10px] text-gray-500">2,840L / 3,500L</p>
+                            </div>
+                            <div class="w-full bg-gray-100 h-2 rounded"><div class="bg-verdant-primary h-2 rounded w-[81%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <p class="text-xs font-bold">Working Hours</p>
+                                <p class="text-[10px] text-gray-500\">1,240hrs / 2,000hrs</p>
+                            </div>
+                            <div class="w-full bg-gray-100 h-2 rounded"><div class="bg-verdant-accent h-2 rounded w-[62%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <p class="text-xs font-bold">Spare Parts Stock</p>
+                                <p class="text-[10px] text-gray-500">18 / 25 items</p>
+                            </div>
+                            <div class="w-full bg-gray-100 h-2 rounded"><div class="bg-blue-400 h-2 rounded w-[72%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Register Equipment Modal -->
+    <div id="registerEquipmentModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded shadow-lg w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+                <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700">Register New Equipment</h3>
+                <button id="closeRegisterModal" class="text-gray-400 hover:text-gray-600 transition">
+                    <i class="fa-solid fa-times text-lg"></i>
+                </button>
+            </div>
+            <form id="registerEquipmentForm" class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Equipment Type</label>
+                        <input type="text" id="equipmentType" placeholder="e.g., Tractor, Harvester" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Model / Brand</label>
+                        <input type="text" id="equipmentModel" placeholder="e.g., John Deere 8320R" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Next Service Date</label>
+                        <input type="date" id="equipmentServiceDate" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Field Zone</label>
+                        <select id="equipmentFieldZone" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                            <option value="">Select a field zone...</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Purchase Year</label>
+                        <input type="number" id="equipmentYear" placeholder="e.g., 2020" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" min="1950" max="2099">
+                    </div>
+                </div>
+                <div class="md:col-span-2 flex gap-3 mt-8 pt-4 border-t border-gray-100">
+                    <button type="submit" class="bg-verdant-primary hover:bg-verdant-dark text-white text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        <i class="fa-solid fa-plus"></i> Register Equipment
+                    </button>
+                    <button type="button" id="cancelRegisterBtn" class="border border-gray-300 text-gray-600 hover:text-gray-800 text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Equipment Modal -->
+    <div id="editEquipmentModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded shadow-lg w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+                <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700">Edit Equipment</h3>
+                <button id="closeEditModal" class="text-gray-400 hover:text-gray-600 transition">
+                    <i class="fa-solid fa-times text-lg"></i>
+                </button>
+            </div>
+            <form id="editEquipmentForm" class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Equipment Type</label>
+                        <input type="text" id="editEquipmentType" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Model / Brand</label>
+                        <input type="text" id="editEquipmentModel" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Status</label>
+                        <select id="editEquipmentStatus" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all">
+                            <option value="Operational">Operational</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="In Repair">In Repair</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Next Service Date</label>
+                        <input type="date" id="editEquipmentServiceDate" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Field Zone</label>
+                        <select id="editEquipmentFieldZone" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                            <option value="">Select a field zone...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Purchase Year</label>
+                        <input type="number" id="editEquipmentYear" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" min="1950" max="2099">
+                    </div>
+                </div>
+                <div class="md:col-span-2 flex gap-3 mt-8 pt-4 border-t border-gray-100">
+                    <button type="submit" class="bg-verdant-primary hover:bg-verdant-dark text-white text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                    </button>
+                    <button type="button" id="cancelEditEquipmentBtn" class="border border-gray-300 text-gray-600 hover:text-gray-800 text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // External scripts handle preferences and page logic
+    </script>
+
+    <script src="../js/api-client.js"></script>
+    <script src="../js/preferences-manager.js"></script>
+    <script src="../js/equipment.js"></script>

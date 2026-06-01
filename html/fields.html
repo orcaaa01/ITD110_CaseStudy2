@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Management | Verdant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        verdant: { light: '#f8faf9', primary: '#2d5a27', dark: '#1a3a1a', accent: '#d4a373' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dark Mode CSS */
+        html.dark {
+            color-scheme: dark;
+        }
+
+        html.dark body {
+            background-color: #020617 !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark aside {
+            background-color: #1e293b !important;
+        }
+
+        html.dark main {
+            background-color: #020617 !important;
+        }
+
+        html.dark header {
+            background-color: #1e293b !important;
+            border-color: #475569 !important;
+        }
+
+        html.dark .bg-white {
+            background-color: #1e293b !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .bg-gray-50,
+        html.dark .bg-gray-50\/50 {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .border-gray-100,
+        html.dark .border-b {
+            border-color: #334155 !important;
+        }
+
+        html.dark .text-gray-400,
+        html.dark .text-gray-500,
+        html.dark .text-gray-600,
+        html.dark .text-gray-700,
+        html.dark .text-gray-800,
+        html.dark .text-gray-900 {
+            color: #cbd5e1 !important;
+        }
+
+        html.dark input,
+        html.dark select {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+
+        html.dark input::placeholder {
+            color: #64748b !important;
+        }
+
+        /* Light green colors for dark mode */
+        html.dark .text-verdant-dark {
+            color: #86efac !important;
+        }
+
+        html.dark .text-green-500 {
+            color: #4ade80 !important;
+        }
+
+        html.dark .text-verdant-primary {
+            color: #86efac !important;
+        }
+
+        /* View Zone Modal dark mode */
+        html.dark #viewZoneModal > div {
+            background-color: #1e293b !important;
+        }
+
+        html.dark #viewZoneModal .bg-gray-50,
+        html.dark #viewZoneModal .bg-gray-50\/50 {
+            background-color: #0f172a !important;
+        }
+    </style>
+
+    <script src="../js/dark-mode.js"></script>
+</head>
+<body class="bg-verdant-light flex h-screen overflow-hidden font-sans text-gray-800">
+
+    <aside class="w-64 bg-verdant-dark text-white flex flex-col hidden md:flex">
+        <div class="p-8 border-b border-white/10"><span class="text-6xl font-light tracking-wide" style="font-family: agriculture;">Verdant</span></div>
+        <nav class="flex-1 px-4 py-8 space-y-1">
+            <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-house-chimney text-xs opacity-70"></i> Dashboard</a>
+            <a href="inventory.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-seedling text-xs opacity-70"></i> Crop Inventory</a>
+            <a href="fields.html" class="flex items-center gap-3 bg-white/10 px-4 py-3 rounded text-sm tracking-wide"><i class="fa-solid fa-map text-xs opacity-70"></i> Field Management</a>
+            <a href="harvest.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-wheat-awn text-xs opacity-70"></i> Harvest & Yield</a>
+            <a href="equipment.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-tractor text-xs opacity-70"></i> Equipment</a>
+            <a href="settings.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-gear text-xs opacity-70"></i> Settings</a>
+        </nav>
+        <div class="p-6 border-t border-white/10">
+            <a href="login.html" class="flex items-center gap-3 text-gray-400 hover:text-white text-xs uppercase tracking-widest transition"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header class="bg-white px-8 py-4 flex items-center justify-between border-b border-gray-100">
+            <h2 class="text-sm font-medium text-gray-400 uppercase tracking-[0.2em]">Field Management</h2>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded shadow-sm border border-gray-100">
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">Total Land Area</p>
+                    <p class="text-2xl font-light text-verdant-dark" id="totalArea">142.5 ha</p>
+                    <p class="text-[10px] text-gray-400 mt-2">Across all zones</p>
+                </div>
+                <div class="bg-white p-6 rounded shadow-sm border border-gray-100">
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">Fields in Rotation</p>
+                    <p class="text-2xl font-light text-verdant-dark">8/12</p>
+                    <p class="text-[10px] text-blue-500 mt-2">3 fallow, 1 prepping</p>
+                </div>
+                <div class="bg-white p-6 rounded shadow-sm border border-gray-100">
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">Avg. Soil pH</p>
+                    <p class="text-2xl font-light text-verdant-dark" id="avgSoilPH">-</p>
+                    <p class="text-[10px] text-green-500 mt-2">Optimal range</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 bg-gray-50/50 border-b border-gray-100 flex justify-between items-center">
+                    <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700">Field Zones</h3>
+                    <div class="flex gap-2">
+                        <button id="addNewFieldBtn" class="bg-verdant-primary hover:bg-verdant-dark text-white text-[10px] uppercase tracking-widest font-bold px-5 py-2 rounded transition shadow-sm"><i class="fa-solid fa-plus"></i> Add Field</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-6">
+                    <div class="border border-gray-100 rounded p-4 hover:border-verdant-primary transition cursor-pointer" data-zone-id="sector-a-12">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-900">Sector A-12</h4>
+                                <p class="text-xs text-gray-400">Northern Plain</p>
+                            </div>
+                            <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded">Active</span>
+                        </div>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Area:</span>
+                                <span class="font-medium">28.5 ha</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">pH Level:</span>
+                                <span class="font-medium">6.9</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Moisture:</span>
+                                <span class="font-medium">72%</span>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex gap-2">
+                            <button class="view-zone-btn flex-1 text-[10px] bg-verdant-light text-verdant-dark font-bold py-1 rounded hover:bg-verdant-primary hover:text-white transition" data-zone="sector-a-12">View</button>
+                            <button class="flex-1 text-[10px] text-gray-400 hover:text-verdant-primary transition">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-100 rounded p-4 hover:border-verdant-primary transition cursor-pointer" data-zone-id="north-plateau">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-900">North Plateau</h4>
+                                <p class="text-xs text-gray-400">Elevated Zone</p>
+                            </div>
+                            <span class="bg-yellow-100 text-yellow-700 text-[10px] font-bold px-2 py-1 rounded">Monitoring</span>
+                        </div>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Area:</span>
+                                <span class="font-medium">35.2 ha</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">pH Level:</span>
+                                <span class="font-medium">6.5</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Moisture:</span>
+                                <span class="font-medium">58%</span>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex gap-2">
+                            <button class="view-zone-btn flex-1 text-[10px] bg-verdant-light text-verdant-dark font-bold py-1 rounded hover:bg-verdant-primary hover:text-white transition" data-zone="north-plateau">View</button>
+                            <button class="flex-1 text-[10px] text-gray-400 hover:text-verdant-primary transition">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-100 rounded p-4 hover:border-verdant-primary transition cursor-pointer" data-zone-id="greenhouse-4">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-900">Greenhouse 4</h4>
+                                <p class="text-xs text-gray-400">Controlled Environment</p>
+                            </div>
+                            <span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-1 rounded">Optimal</span>
+                        </div>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Area:</span>
+                                <span class="font-medium">8.6 ha</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">pH Level:</span>
+                                <span class="font-medium">7.0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Moisture:</span>
+                                <span class="font-medium">85%</span>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex gap-2">
+                            <button class="view-zone-btn flex-1 text-[10px] bg-verdant-light text-verdant-dark font-bold py-1 rounded hover:bg-verdant-primary hover:text-white transition" data-zone="greenhouse-4">View</button>
+                            <button class="flex-1 text-[10px] text-gray-400 hover:text-verdant-primary transition">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-100 rounded p-4 hover:border-verdant-primary transition cursor-pointer opacity-60" data-zone-id="east-valley">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-900">East Valley</h4>
+                                <p class="text-xs text-gray-400">Rotation Zone</p>
+                            </div>
+                            <span class="bg-gray-100 text-gray-700 text-[10px] font-bold px-2 py-1 rounded">Fallow</span>
+                        </div>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Area:</span>
+                                <span class="font-medium">22.1 ha</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Last Used:</span>
+                                <span class="font-medium">Nov 2025</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Renewal:</span>
+                                <span class="font-medium">Jun 2026</span>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex gap-2">
+                            <button class="view-zone-btn flex-1 text-[10px] bg-verdant-light text-verdant-dark font-bold py-1 rounded hover:bg-verdant-primary hover:text-white transition" data-zone="east-valley">View</button>
+                            <button class="flex-1 text-[10px] text-gray-400 hover:text-verdant-primary transition">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- View Zone Details Modal -->
+    <div id="viewZoneModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded shadow-lg w-full max-w-2xl mx-4">
+            <div class="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+                <h3 id="modalZoneName" class="text-sm font-bold uppercase tracking-widest text-gray-700">Field Zone Details</h3>
+                <button id="closeViewModal" class="text-gray-400 hover:text-gray-600 transition">
+                    <i class="fa-solid fa-times text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xs uppercase tracking-widest text-gray-500 font-bold mb-4">Basic Information</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-xs text-gray-500">Zone Name</p>
+                                <p id="modalZoneName2" class="text-sm font-medium text-gray-900 mt-1">-</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Description</p>
+                                <p id="modalZoneDescription" class="text-sm font-medium text-gray-900 mt-1">-</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Status</p>
+                                <p id="modalZoneStatus" class="text-sm font-medium mt-1 inline-block px-2 py-1 rounded text-[9px] font-bold">-</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Total Area</p>
+                                <p id="modalZoneArea" class="text-sm font-medium text-gray-900 mt-1">-</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-xs uppercase tracking-widest text-gray-500 font-bold mb-4">Environmental Data</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-xs text-gray-500">pH Level</p>
+                                <p id="modalZonePH" class="text-sm font-medium text-gray-900 mt-1">-</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Soil Moisture</p>
+                                <div class="mt-1 flex items-center gap-2">
+                                    <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                        <div id="modalMoistureBar" class="bg-verdant-primary h-2 rounded-full" style="width: 0%"></div>
+                                    </div>
+                                    <span id="modalZoneMoisture" class="text-sm font-medium text-gray-900">-</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Last Updated</p>
+                                <p id="modalLastUpdated" class="text-sm font-medium text-gray-900 mt-1">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 pt-6 border-t border-gray-100 flex gap-3">
+                    <button id="closeViewModalBtn" class="flex-1 border border-gray-300 text-gray-600 hover:text-gray-800 text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        Close
+                    </button>
+                    <button class="flex-1 bg-verdant-primary hover:bg-verdant-dark text-white text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        <i class="fa-solid fa-pen"></i> Edit Zone
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Field Modal -->
+    <div id="addFieldModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded shadow-lg w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+                <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700">Add New Field Zone</h3>
+                <button id="closeAddFieldModal" class="text-gray-400 hover:text-gray-600 transition">
+                    <i class="fa-solid fa-times text-lg"></i>
+                </button>
+            </div>
+            <form id="addFieldForm" class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Zone Name</label>
+                        <input type="text" id="fieldName" placeholder="e.g., Sector B-5" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Description</label>
+                        <input type="text" id="fieldDescription" placeholder="e.g., Southern Valley" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Area (hectares)</label>
+                        <input type="number" id="fieldArea" placeholder="e.g., 25.0" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" step="0.1" min="0" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Status</label>
+                        <select id="fieldStatus" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all">
+                            <option value="Active">Active</option>
+                            <option value="Monitoring">Monitoring</option>
+                            <option value="Optimal">Optimal</option>
+                            <option value="Fallow">Fallow</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">pH Level</label>
+                        <input type="number" id="fieldPH" placeholder="e.g., 6.8" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" step="0.1" min="0" max="14">
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Soil Moisture (%)</label>
+                        <input type="number" id="fieldMoisture" placeholder="e.g., 65" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" min="0" max="100">
+                    </div>
+                </div>
+                <div class="md:col-span-2 flex gap-3 mt-8 pt-4 border-t border-gray-100">
+                    <button type="submit" class="bg-verdant-primary hover:bg-verdant-dark text-white text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        <i class="fa-solid fa-check"></i> Create Field
+                    </button>
+                    <button type="button" id="cancelAddFieldBtn" class="border border-gray-300 text-gray-600 hover:text-gray-800 text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Field Modal -->
+    <div id="editFieldModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded shadow-lg w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+                <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700">Edit Field Zone</h3>
+                <button id="closeEditFieldModal" class="text-gray-400 hover:text-gray-600 transition">
+                    <i class="fa-solid fa-times text-lg"></i>
+                </button>
+            </div>
+            <form id="editFieldForm" class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Zone Name</label>
+                        <input type="text" id="editFieldName" placeholder="e.g., Sector B-5" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Description</label>
+                        <input type="text" id="editFieldDescription" placeholder="e.g., Southern Valley" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Area (hectares)</label>
+                        <input type="number" id="editFieldArea" placeholder="e.g., 25.0" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" step="0.1" min="0" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Status</label>
+                        <select id="editFieldStatus" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all">
+                            <option value="Active">Active</option>
+                            <option value="Monitoring">Monitoring</option>
+                            <option value="Optimal">Optimal</option>
+                            <option value="Fallow">Fallow</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">pH Level</label>
+                        <input type="number" id="editFieldPH" placeholder="e.g., 6.8" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" step="0.1" min="0" max="14">
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Soil Moisture (%)</label>
+                        <input type="number" id="editFieldMoisture" placeholder="e.g., 65" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" min="0" max="100">
+                    </div>
+                </div>
+                <div class="md:col-span-2 flex gap-3 mt-8 pt-4 border-t border-gray-100">
+                    <button type="submit" class="bg-verdant-primary hover:bg-verdant-dark text-white text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        <i class="fa-solid fa-check"></i> Save Changes
+                    </button>
+                    <button type="button" id="cancelEditFieldBtn" class="border border-gray-300 text-gray-600 hover:text-gray-800 text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </script>
+
+    <script src="../js/api-client.js"></script>
+    <script src="../js/preferences-manager.js"></script>
+    <script src="../js/fields.js"></script>

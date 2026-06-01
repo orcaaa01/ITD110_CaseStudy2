@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Verdant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        verdant: { light: '#f8faf9', primary: '#2d5a27', dark: '#1a3a1a', accent: '#d4a373' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dark Mode CSS */
+        html.dark {
+            color-scheme: dark;
+        }
+
+        html.dark body {
+            background-color: #020617 !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark aside {
+            background-color: #1e293b !important;
+        }
+
+        html.dark main {
+            background-color: #020617 !important;
+        }
+
+        html.dark header {
+            background-color: #1e293b !important;
+            border-color: #475569 !important;
+        }
+
+        html.dark .bg-white {
+            background-color: #1e293b !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .bg-gray-50,
+        html.dark .bg-gray-50\/50 {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .border-gray-100,
+        html.dark .border-b,
+        html.dark .border-gray-200 {
+            border-color: #334155 !important;
+        }
+
+        html.dark .text-gray-800,
+        html.dark .text-gray-900 {
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .text-gray-400,
+        html.dark .text-gray-500,
+        html.dark .text-gray-600,
+        html.dark .text-gray-700 {
+            color: #cbd5e1 !important;
+        }
+
+        html.dark input,
+        html.dark select,
+        html.dark textarea {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+
+        html.dark input::placeholder,
+        html.dark textarea::placeholder {
+            color: #64748b !important;
+        }
+
+        html.dark table {
+            color: #f1f5f9 !important;
+        }
+
+        html.dark tr {
+            border-color: #334155 !important;
+        }
+
+        html.dark tr:hover {
+            background-color: rgba(45, 90, 39, 0.1) !important;
+        }
+
+        html.dark .hover\:bg-verdant-light:hover {
+            background-color: rgba(45, 90, 39, 0.1) !important;
+        }
+
+        html.dark .bg-red-50,
+        html.dark .bg-yellow-50,
+        html.dark .bg-blue-50 {
+            background-color: rgba(0, 0, 0, 0.3) !important;
+        }
+
+        html.dark .border-red-200,
+        html.dark .border-yellow-200,
+        html.dark .border-blue-200 {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        html.dark .text-red-500,
+        html.dark .text-red-600 {
+            color: #ff6b6b !important;
+        }
+
+        html.dark .text-yellow-600 {
+            color: #ffd43b !important;
+        }
+
+        html.dark .text-blue-500 {
+            color: #74c0fc !important;
+        }
+
+        /* Light green colors for dark mode */
+        html.dark .text-verdant-dark {
+            color: #86efac !important;
+        }
+
+        html.dark .text-verdant-primary {
+            color: #86efac !important;
+        }
+
+        html.dark .text-green-500,
+        html.dark .text-green-600,
+        html.dark .text-green-700 {
+            color: #4ade80 !important;
+        }
+
+        /* Edit Profile Modal dark mode */
+        html.dark #editProfileModal > div {
+            background-color: #1e293b !important;
+        }
+
+        html.dark #editProfileModal input,
+        html.dark #editProfileModal select {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark #editProfileModal .bg-gray-50,
+        html.dark #editProfileModal .bg-gray-50\/50 {
+            background-color: #0f172a !important;
+        }
+    </style>
+
+    <script src="../js/dark-mode.js"></script>
+</head>
+<body class="bg-verdant-light flex h-screen overflow-hidden font-sans text-gray-800">
+
+    <aside class="w-64 bg-verdant-dark text-white flex flex-col hidden md:flex">
+        <div class="p-8 border-b border-white/10"><span class="text-6xl font-light tracking-wide" style="font-family: agriculture;">Verdant</span></div>
+        <nav class="flex-1 px-4 py-8 space-y-1">
+            <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-house-chimney text-xs opacity-70"></i> Dashboard</a>
+            <a href="inventory.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-seedling text-xs opacity-70"></i> Crop Inventory</a>
+            <a href="fields.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-map text-xs opacity-70"></i> Field Management</a>
+            <a href="harvest.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-wheat-awn text-xs opacity-70"></i> Harvest & Yield</a>
+            <a href="equipment.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-tractor text-xs opacity-70"></i> Equipment</a>
+            <a href="settings.html" class="flex items-center gap-3 bg-white/10 px-4 py-3 rounded text-sm tracking-wide"><i class="fa-solid fa-gear text-xs opacity-70"></i> Settings</a>
+        </nav>
+        <div class="p-6 border-t border-white/10">
+            <a href="login.html" class="flex items-center gap-3 text-gray-400 hover:text-white text-xs uppercase tracking-widest transition"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header class="bg-white px-8 py-4 flex items-center justify-between border-b border-gray-100">
+            <h2 class="text-sm font-medium text-gray-400 uppercase tracking-[0.2em]">Settings & Preferences</h2>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-8">
+            <div class="max-w-3xl">
+                <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden mb-6">
+                    <div class="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700">Profile Information</h3>
+                        <button id="editProfileBtn" class="bg-verdant-primary hover:bg-verdant-dark text-white text-[10px] uppercase tracking-widest font-bold px-4 py-2 rounded transition shadow-sm">
+                            <i class="fa-solid fa-pen mr-2"></i>Edit Profile
+                        </button>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div class="flex items-center gap-6">
+                            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-verdant-primary to-verdant-dark flex items-center justify-center text-white">
+                                <i class="fa-solid fa-user text-3xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-900" id="profileDisplayName">James Mitchell</h4>
+                                <p class="text-xs text-gray-500 mt-1" id="profileDisplayEmail">Farm Owner & Manager</p>
+                                <div class="mt-3 space-y-1">
+                                    <p class="text-xs text-gray-500">Estate: <span id="profileDisplayEstate" class="font-semibold text-gray-700">-</span></p>
+                                    <p class="text-xs text-gray-500">Phone: <span id="profileDisplayPhone" class="font-semibold text-gray-700">-</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden mb-6">
+                    <div class="p-6 border-b border-gray-100 bg-gray-50/50">
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700">System Preferences</h3>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                            <div>
+                                <p class="text-sm font-bold text-gray-900">Temperature Unit</p>
+                                <p class="text-xs text-gray-500 mt-1">Display temperatures in Celsius or Fahrenheit</p>
+                            </div>
+                            <select id="temperatureUnit" class="px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none">
+                                <option value="celsius">Celsius (°C)</option>
+                                <option value="fahrenheit">Fahrenheit (°F)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                            <div>
+                                <p class="text-sm font-bold text-gray-900">Distance Unit</p>
+                                <p class="text-xs text-gray-500 mt-1">Display distances in metric or imperial</p>
+                            </div>
+                            <select id="distanceUnit" class="px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none">
+                                <option value="metric">Metric (km, m)</option>
+                                <option value="imperial">Imperial (mi, ft)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                            <div>
+                                <p class="text-sm font-bold text-gray-900">Currency</p>
+                                <p class="text-xs text-gray-500 mt-1">Default currency for reports and harvest summaries</p>
+                            </div>
+                            <select id="currency" class="px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none">
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-bold text-gray-900">Dark Mode</p>
+                                <p class="text-xs text-gray-500 mt-1">Enable dark theme for the dashboard</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="darkMode" class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-verdant-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-verdant-primary"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden mb-6">
+                    <div class="p-6 border-b border-gray-100 bg-gray-50/50">
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700">Notifications</h3>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-bold text-gray-900">Email Alerts</p>
+                                <p class="text-xs text-gray-500 mt-1">Receive email notifications for important updates</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="emailAlerts" class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-verdant-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-verdant-primary"></div>
+                            </label>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-bold text-gray-900">SMS Notifications</p>
+                                <p class="text-xs text-gray-500 mt-1">Send critical alerts via SMS</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="smsNotifications" class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-verdant-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-verdant-primary"></div>
+                            </label>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-bold text-gray-900">Weekly Reports</p>
+                                <p class="text-xs text-gray-500 mt-1">Receive weekly performance summaries</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="weeklyReports" class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-verdant-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-verdant-primary"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden mb-6">
+                    <div class="p-6 border-b border-gray-100 bg-gray-50/50">
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700">Security & Privacy</h3>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div class="pb-4 border-b border-gray-100">
+                            <p class="text-sm font-bold text-gray-900 mb-3">Change Password</p>
+                            <button class="text-[10px] text-verdant-primary font-bold uppercase tracking-widest hover:underline">Update Password</button>
+                        </div>
+
+                        <div class="pb-4 border-b border-gray-100">
+                            <p class="text-sm font-bold text-gray-900 mb-3">Two-Factor Authentication</p>
+                            <button class="text-[10px] text-verdant-primary font-bold uppercase tracking-widest hover:underline">Enable 2FA</button>
+                        </div>
+
+                        <div class="pb-4 border-b border-gray-100">
+                            <p class="text-sm font-bold text-gray-900 mb-3">Data Export</p>
+                            <p class="text-xs text-gray-500 mb-3">Download all your data in JSON format</p>
+                            <button id="exportDataBtn" class="text-[10px] text-verdant-primary font-bold uppercase tracking-widest hover:underline border border-verdant-primary px-3 py-2 rounded">
+                                <i class="fa-solid fa-download"></i> Export Data
+                            </button>
+                        </div>
+
+                        <div>
+                            <p class="text-sm font-bold text-gray-900 mb-3">Delete Account</p>
+                            <p class="text-xs text-gray-500 mb-3">Permanently delete your account and all associated data</p>
+                            <button class="text-[10px] text-red-600 font-bold uppercase tracking-widest hover:underline border border-red-200 px-3 py-2 rounded bg-red-50">
+                                <i class="fa-solid fa-trash"></i> Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="p-6 border-b border-gray-100 bg-gray-50/50">
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700">About Verdant</h3>
+                    </div>
+                    <div class="p-6 space-y-3 text-xs text-gray-600">
+                        <div class="flex justify-between">
+                            <span>Version:</span>
+                            <span class="font-bold">2.4.1</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Last Updated:</span>
+                            <span class="font-bold">May 20, 2026</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Support:</span>
+                            <a href="#" class="text-verdant-primary font-bold hover:underline">support@verdantfarms.com</a>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Documentation:</span>
+                            <a href="#" class="text-verdant-primary font-bold hover:underline">docs.verdantfarms.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded shadow-lg w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+                <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700">Edit Profile Information</h3>
+                <button id="closeProfileModal" class="text-gray-400 hover:text-gray-600 transition">
+                    <i class="fa-solid fa-times text-lg"></i>
+                </button>
+            </div>
+            <form id="profileForm" class="p-6 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">First Name</label>
+                        <input type="text" id="firstName" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Last Name</label>
+                        <input type="text" id="lastName" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Email Address</label>
+                        <input type="email" id="email" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Phone Number</label>
+                        <input type="tel" id="phone" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Estate Name</label>
+                    <input type="text" id="estateName" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all">
+                </div>
+
+                <div class="flex gap-3 pt-4 border-t border-gray-100">
+                    <button type="submit" class="bg-verdant-primary hover:bg-verdant-dark text-white text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        <i class="fa-solid fa-save mr-2"></i>Save Changes
+                    </button>
+                    <button type="button" id="cancelProfileBtn" class="border border-gray-300 text-gray-600 hover:text-gray-800 text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        Cancel
+                    </button>
+                    <span id="profileSaveMsg" class="text-[10px] text-green-600 font-bold opacity-0 transition-opacity duration-300 flex items-center gap-2 ml-auto">
+                        <i class="fa-solid fa-check-circle"></i> Saved!
+                    </span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Global formatting and preference setup
+    </script>
+
+    <script src="../js/api-client.js"></script>
+    <script src="../js/preferences-manager.js"></script>
+    <script src="../js/settings.js"></script>

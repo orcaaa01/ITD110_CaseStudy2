@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory | Verdant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        verdant: { light: '#f8faf9', primary: '#2d5a27', dark: '#1a3a1a', accent: '#d4a373' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dark Mode CSS */
+        html.dark {
+            color-scheme: dark;
+        }
+
+        html.dark body {
+            background-color: #020617 !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark aside {
+            background-color: #1e293b !important;
+        }
+
+        html.dark main {
+            background-color: #020617 !important;
+        }
+
+        html.dark header {
+            background-color: #1e293b !important;
+            border-color: #475569 !important;
+        }
+
+        html.dark .bg-white {
+            background-color: #1e293b !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .bg-gray-50,
+        html.dark .bg-gray-50\/50 {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .border-gray-100,
+        html.dark .border-b {
+            border-color: #334155 !important;
+        }
+
+        html.dark .text-gray-400,
+        html.dark .text-gray-500,
+        html.dark .text-gray-600,
+        html.dark .text-gray-700,
+        html.dark .text-gray-800,
+        html.dark .text-gray-900 {
+            color: #cbd5e1 !important;
+        }
+
+        html.dark input,
+        html.dark select {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+
+        html.dark input::placeholder {
+            color: #64748b !important;
+        }
+
+        /* Light green colors for dark mode */
+        html.dark .text-verdant-dark {
+            color: #86efac !important;
+        }
+
+        html.dark .text-green-500 {
+            color: #4ade80 !important;
+        }
+
+        html.dark .text-verdant-primary {
+            color: #86efac !important;
+        }
+
+        /* Modal dark mode */
+        html.dark #editCropModal > div {
+            background-color: #1e293b !important;
+        }
+
+        html.dark #editCropModal input,
+        html.dark #editCropModal select {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+    </style>
+
+    <script src="../js/dark-mode.js"></script>
+</head>
+<body class="bg-verdant-light flex h-screen overflow-hidden font-sans text-gray-800">
+
+    <aside class="w-64 bg-verdant-dark text-white flex flex-col hidden md:flex">
+        <div class="p-8 border-b border-white/10"><span class="text-6xl font-light tracking-wide" style="font-family: agriculture;">Verdant</span></div>
+        <nav class="flex-1 px-4 py-8 space-y-1">
+            <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-house-chimney text-xs opacity-70"></i> Dashboard</a>
+            <a href="inventory.html" class="flex items-center gap-3 bg-white/10 px-4 py-3 rounded text-sm tracking-wide"><i class="fa-solid fa-seedling text-xs opacity-70"></i> Crop Inventory</a>
+            <a href="fields.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-map text-xs opacity-70"></i> Field Management</a>
+            <a href="harvest.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-wheat-awn text-xs opacity-70"></i> Harvest & Yield</a>
+            <a href="equipment.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-tractor text-xs opacity-70"></i> Equipment</a>
+            <a href="settings.html" class="flex items-center gap-3 px-4 py-3 rounded text-sm tracking-wide text-gray-400 hover:text-white hover:bg-white/5 transition"><i class="fa-solid fa-gear text-xs opacity-70"></i> Settings</a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header class="bg-white px-8 py-4 flex items-center justify-between border-b border-gray-100">
+            <h2 class="text-sm font-medium text-gray-400 uppercase tracking-[0.2em]">Inventory Management</h2>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-8">
+            <!-- Add New Crop Panel -->
+            <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden mb-8">
+                <div class="p-6 bg-gray-50/50 border-b border-gray-100">
+                    <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700 flex items-center gap-2">
+                        <i class="fa-solid fa-plus-circle text-verdant-primary"></i> Add New Crop
+                    </h3>
+                </div>
+                <div class="p-6">
+                    <form id="addCropForm" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Crop Name</label>
+                            <input type="text" id="cropName" placeholder="e.g., Highland Arabica" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                        </div>
+                        <div>
+                            <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Variety</label>
+                            <input type="text" id="cropVariety" placeholder="e.g., Bourbon, Typica" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                        </div>
+                        <div>
+                            <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Field Location</label>
+                            <select id="cropLocation" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                                <option value="">Select a field...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Plant Date</label>
+                            <input type="date" id="cropPlantDate" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                        </div>
+                        <div>
+                            <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Expected Harvest</label>
+                            <input type="date" id="cropHarvestDate" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                        </div>
+                        <div>
+                            <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Quantity (plants)</label>
+                            <input type="number" id="cropQuantity" placeholder="e.g., 5000" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" min="1" required>
+                        </div>
+                        <div class="md:col-span-3 flex gap-3">
+                            <button type="submit" class="bg-verdant-primary hover:bg-verdant-dark text-white text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                                <i class="fa-solid fa-plus"></i> Add Crop
+                            </button>
+                            <button type="reset" class="border border-gray-300 text-gray-600 hover:text-gray-800 text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                                Clear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Crop Inventory Table -->
+            <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 bg-gray-50/50 border-b border-gray-100 flex justify-between items-center">
+                    <div class="relative w-full max-w-md">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 text-xs"></i>
+                        <input type="text" id="searchInput" placeholder="Search by crop name, variety, or location..." 
+                               class="w-full bg-white border border-gray-200 rounded px-9 py-2 text-xs focus:border-verdant-primary outline-none transition-all">
+                    </div>
+                    <div class="flex gap-2 items-center">
+                        <span class="text-[10px] uppercase tracking-widest text-gray-500 font-bold">Sort by:</span>
+                        <button class="sort-btn text-[10px] uppercase tracking-widest text-gray-400 px-3 py-2 hover:text-verdant-primary transition" data-sort="name">Name <i class="fa-solid fa-arrow-down text-[8px] ml-1"></i></button>
+                        <button class="sort-btn text-[10px] uppercase tracking-widest text-gray-400 px-3 py-2 hover:text-verdant-primary transition" data-sort="plantDate">Plant Date <i class="fa-solid fa-arrow-down text-[8px] ml-1"></i></button>
+                        <button class="sort-btn text-[10px] uppercase tracking-widest text-gray-400 px-3 py-2 hover:text-verdant-primary transition" data-sort="status">Status <i class="fa-solid fa-arrow-down text-[8px] ml-1"></i></button>
+                    </div>
+                </div>
+
+                <table class="w-full text-left text-xs">
+                    <thead>
+                        <tr class="text-[10px] uppercase tracking-widest text-gray-400 border-b border-gray-50 bg-gray-50/30">
+                            <th class="p-4 font-semibold">Crop Name</th>
+                            <th class="p-4 font-semibold">Variety</th>
+                            <th class="p-4 font-semibold">Location</th>
+                            <th class="p-4 font-semibold">Plant Date</th>
+                            <th class="p-4 font-semibold">Harvest Date</th>
+                            <th class="p-4 font-semibold">Quantity</th>
+                            <th class="p-4 font-semibold">Status</th>
+                            <th class="p-4 font-semibold">Soil</th>
+                            <th class="p-4 font-semibold">Water</th>
+                            <th class="p-4 font-semibold text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cropTableBody" class="divide-y divide-gray-50">
+                        <tr class="hover:bg-verdant-light/50 transition">
+                            <td class="p-4 font-medium text-gray-900">Highland Arabica</td>
+                            <td class="p-4 text-gray-500">Bourbon</td>
+                            <td class="p-4 text-gray-500">Sector A-12</td>
+                            <td class="p-4 text-gray-500">Mar 12, 2026</td>
+                            <td class="p-4 text-gray-500">Sep 15, 2026</td>
+                            <td class="p-4 text-gray-500">5,000</td>
+                            <td class="p-4"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[9px] font-bold uppercase">Growing</span></td>
+                            <td class="p-4"><span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-[9px] font-bold">Excellent</span></td>
+                            <td class="p-4"><span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-[9px] font-bold">Adequate</span></td>
+                            <td class="p-4 text-right space-x-2">
+                                <button class="text-gray-300 hover:text-verdant-primary transition" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                                <button class="text-gray-300 hover:text-red-400 transition" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-verdant-light/50 transition">
+                            <td class="p-4 font-medium text-gray-900">Organic Barley</td>
+                            <td class="p-4 text-gray-500">Two-Row</td>
+                            <td class="p-4 text-gray-500">North Plateau</td>
+                            <td class="p-4 text-gray-500">Feb 01, 2026</td>
+                            <td class="p-4 text-gray-500">Jul 20, 2026</td>
+                            <td class="p-4 text-gray-500">3,200</td>
+                            <td class="p-4"><span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-[9px] font-bold uppercase">Maturing</span></td>
+                            <td class="p-4"><span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-[9px] font-bold">Good</span></td>
+                            <td class="p-4"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[9px] font-bold">Well Watered</span></td>
+                            <td class="p-4 text-right space-x-2">
+                                <button class="text-gray-300 hover:text-verdant-primary transition" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                                <button class="text-gray-300 hover:text-red-400 transition" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Crop Modal -->
+    <div id="editCropModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded shadow-lg w-full max-w-2xl mx-4">
+            <div class="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+                <h3 class="text-sm font-bold uppercase tracking-widest text-gray-700">Edit Crop</h3>
+                <button id="closeEditModal" class="text-gray-400 hover:text-gray-600 transition">
+                    <i class="fa-solid fa-times text-lg"></i>
+                </button>
+            </div>
+            <form id="editCropForm" class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Crop Name</label>
+                        <input type="text" id="editCropName" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Variety</label>
+                        <input type="text" id="editCropVariety" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Field Location</label>
+                        <select id="editCropLocation" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                            <option value="">Select a field...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Plant Date</label>
+                        <input type="date" id="editCropPlantDate" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Expected Harvest</label>
+                        <input type="date" id="editCropHarvestDate" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Quantity (plants)</label>
+                        <input type="number" id="editCropQuantity" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all" min="1" required>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Current Status</label>
+                        <select id="editCropStatus" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all">
+                            <option value="Germinating">Germinating</option>
+                            <option value="Growing">Growing</option>
+                            <option value="Maturing">Maturing</option>
+                            <option value="Ready to Harvest">Ready to Harvest</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Soil Condition</label>
+                        <select id="editCropSoilCondition" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all">
+                            <option value="Excellent">Excellent</option>
+                            <option value="Good">Good</option>
+                            <option value="Fair">Fair</option>
+                            <option value="Poor">Poor</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-gray-500 font-bold">Water Status</label>
+                        <select id="editCropWaterStatus" class="mt-2 w-full px-3 py-2 border border-gray-200 rounded text-sm focus:border-verdant-primary outline-none transition-all">
+                            <option value="Well Watered">Well Watered</option>
+                            <option value="Adequate">Adequate</option>
+                            <option value="Needs Water">Needs Water</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="md:col-span-3 flex gap-3 mt-8 pt-4 border-t border-gray-100">
+                    <button type="submit" class="bg-verdant-primary hover:bg-verdant-dark text-white text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        <i class="fa-solid fa-save"></i> Save Changes
+                    </button>
+                    <button type="button" id="cancelEditBtn" class="border border-gray-300 text-gray-600 hover:text-gray-800 text-[10px] uppercase tracking-widest font-bold px-6 py-2 rounded transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // External scripts handle preferences and page logic
+    </script>
+
+    <script src="../js/api-client.js"></script>
+    <script src="../js/preferences-manager.js"></script>
+    <script src="../js/inventory.js"></script>

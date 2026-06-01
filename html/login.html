@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Verdant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        verdant: {
+                            light: '#f0f7f4',
+                            primary: '#2d5a27', 
+                            dark: '#1a3a1a',
+                            accent: '#d4a373' 
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dark Mode CSS */
+        html.dark {
+            color-scheme: dark;
+        }
+
+        html.dark body {
+            background-color: #020617 !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .bg-white {
+            background-color: #1e293b !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .bg-gray-50,
+        html.dark .bg-gray-50\/50 {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .border-gray-100,
+        html.dark .border-b,
+        html.dark .border-gray-200 {
+            border-color: #334155 !important;
+        }
+
+        html.dark .text-gray-400,
+        html.dark .text-gray-500,
+        html.dark .text-gray-600,
+        html.dark .text-gray-700,
+        html.dark .text-gray-800,
+        html.dark .text-gray-900 {
+            color: #cbd5e1 !important;
+        }
+
+        html.dark input,
+        html.dark select {
+            background-color: transparent !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+
+        html.dark input::placeholder {
+            color: #64748b !important;
+        }
+
+        /* Light green colors for dark mode */
+        html.dark .text-verdant-dark {
+            color: #86efac !important;
+        }
+
+        html.dark .text-green-500 {
+            color: #4ade80 !important;
+        }
+
+        html.dark .text-verdant-primary {
+            color: #86efac !important;
+        }
+    </style>
+
+    <script src="../js/dark-mode.js"></script>
+</head>
+<body class="bg-white h-screen flex overflow-hidden font-sans">
+
+    <div class="hidden lg:flex lg:w-1/2 bg-verdant-dark relative items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+             class="absolute inset-0 w-full h-full object-cover opacity-50 grayscale-[20%]">
+        
+        <div class="relative z-10 text-center px-16">
+            <h1 class="text-6xl font-light text-white mb-4 tracking-tighter" style="font-family: serif;">Verdant</h1>
+            <div class="h-1 w-12 bg-verdant-accent mx-auto mb-6"></div>
+            <p class="text-lg text-green-50 font-light tracking-wide uppercase">Cultivating Intelligence</p>
+        </div>
+    </div>
+
+    <div class="w-full lg:w-1/2 flex flex-col justify-center items-center px-8 bg-white">
+        <div class="max-w-sm w-full">
+            <div class="mb-12">
+                <h2 class="text-2xl font-semibold text-gray-900 mb-2">Sign In</h2>
+                <p class="text-gray-400 text-sm">Enter your credentials to manage your fields.</p>
+            </div>
+
+            <form id="loginForm" class="space-y-5">
+                <div id="errorMsg" class="opacity-0 text-red-500 text-xs font-medium mb-4 transition-opacity"></div>
+
+                <div>
+                    <input id="email" type="email" required
+                        class="block w-full px-0 py-3 border-b border-gray-200 bg-transparent placeholder-gray-400 focus:outline-none focus:border-verdant-primary transition-all sm:text-sm" 
+                        placeholder="Email Address">
+                </div>
+
+                <div>
+                    <input id="password" type="password" required
+                        class="block w-full px-0 py-3 border-b border-gray-200 bg-transparent placeholder-gray-400 focus:outline-none focus:border-verdant-primary transition-all sm:text-sm" 
+                        placeholder="Password">
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <label class="flex items-center text-xs text-gray-500 cursor-pointer uppercase tracking-widest">
+                        <input id="rememberMe" type="checkbox" class="mr-2 accent-verdant-primary"> Remember Me
+                    </label>
+                    <a href="#" class="text-xs text-gray-400 hover:text-verdant-primary transition uppercase tracking-widest">Forgot?</a>
+                </div>
+
+                <button type="submit" 
+                    class="w-full bg-verdant-primary hover:bg-verdant-dark text-white text-xs font-bold py-4 rounded-sm transition duration-300 uppercase tracking-[0.2em] mt-8 shadow-md">
+                    Access Dashboard
+                </button>
+            </form>
+
+            <div class="mt-12 text-center">
+                <p class="text-xs text-gray-400 uppercase tracking-widest">
+                    New to Verdant? <a href="register.html" class="text-verdant-primary font-bold hover:underline">Register</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/preferences-manager.js"></script>
+    <script src="../js/login.js"></script>
+</body>
+</html>
